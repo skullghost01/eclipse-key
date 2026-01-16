@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECLIPSE X | KEY SYSTEM</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #050505;
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .container {
+            background: rgba(15, 15, 15, 0.95);
+            border: 2px solid #aa00ff;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(170, 0, 255, 0.3);
+            width: 350px;
+        }
+        h1 { color: #aa00ff; font-size: 24px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px; }
+        p { color: #888; font-size: 14px; margin-bottom: 25px; }
+        .btn {
+            background: #aa00ff;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            width: 100%;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+        .btn:hover { background: #d400ff; box-shadow: 0 0 15px #aa00ff; }
+        .key-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #000;
+            border: 1px dashed #aa00ff;
+            display: none;
+            word-break: break-all;
+            color: #00ff66;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Eclipse X</h1>
+        <p>Acesso exclusivo para membros sagnome22</p>
+        <button class="btn" onclick="genKey()">Obter Key Grátis</button>
+        <div id="result" class="key-box"></div>
+    </div>
+
+    <script>
+        function genKey() {
+            // Lógica para gerar a key do dia
+            const date = new Date();
+            const key = "EX-" + date.getDate() + (date.getMonth() + 1) + "X" + Math.random().toString(36).substring(7).toUpperCase();
+            
+            const res = document.getElementById('result');
+            res.innerText = key;
+            res.style.display = 'block';
+            
+            // Copia automaticamente
+            navigator.clipboard.writeText(key);
+            alert("Key copiada! Use no seu executor.");
+        }
+    </script>
+</body>
+  </html>
+  
